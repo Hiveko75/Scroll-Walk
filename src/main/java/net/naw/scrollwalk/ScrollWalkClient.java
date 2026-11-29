@@ -7,7 +7,7 @@ import net.minecraft.client.util.InputUtil;
 import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
-// [Hiveko port] The walking speed key is a normal key binding (Options -> Controls -> Key Binds), Left Alt by
+// [Hiveko port] The walking speed key is a normal key binding (Options -> Controls -> Key Binds), Caps Lock by
 // default, instead of Left / Right Alt written into the code, so it can be moved when Alt is used elsewhere.
 public class ScrollWalkClient implements ClientModInitializer {
     public static final KeyBinding.Category CATEGORY = KeyBinding.Category.create(Identifier.of("scrollwalk", "main"));
@@ -16,7 +16,7 @@ public class ScrollWalkClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         speedKey = KeyBindingHelper.registerKeyBinding(
-                new KeyBinding("key.scrollwalk.speed", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT, CATEGORY));
+                new KeyBinding("key.scrollwalk.speed", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_CAPS_LOCK, CATEGORY));
     }
 
     /**
