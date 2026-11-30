@@ -31,7 +31,9 @@
     "fabricloader": ">=${loader_version}",
     "fabric-api": "*",
     "minecraft": "${minecraft_version}",
-    "cloth-config2": "*",
+    "cloth-config2": "*"
+  },
+  "suggests": {
     "modmenu": "*"
   }
 }
