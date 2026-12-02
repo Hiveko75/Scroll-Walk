@@ -4,7 +4,12 @@
 - Minecraft 26.1.x or 26.2, Fabric Loader, Fabric API
 - Cloth Config and Mod Menu
 
-### Changes
+### Changes since 1.2+26.1-hiveko.1
+- The walking speed key is **Caps Lock** by default (was Left Alt, which clashes with other mods that use Alt). A key you already set stays as it is.
+- The settings screen and the speedometer can be translated: their texts come from the language files (English and Hungarian) instead of being written into the code.
+- Mod Menu is optional: the game starts without it. It is only needed to open the settings screen.
+
+### Changes in 1.2+26.1-hiveko.1
 - The walking speed key is a normal key binding: **Walking speed (hold + mouse wheel)** in Options → Controls → Key Binds (category Scroll Walk), Left Alt by default. The original reads Left and Right Alt directly, which cannot be changed and clashes with other mods that use Alt. A mouse button works too.
 - English and Hungarian names for the key binding.
 

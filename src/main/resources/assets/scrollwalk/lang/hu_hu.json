@@ -1,4 +1,16 @@
 {
   "key.category.scrollwalk.main": "Scroll Walk",
-  "key.scrollwalk.speed": "Járási sebesség (lenyomva tartva + egérgörgő)"
+  "key.scrollwalk.speed": "Járási sebesség (lenyomva tartva + egérgörgő)",
+  "scrollwalk.config.title": "Beállítások",
+  "scrollwalk.config.general": "Általános",
+  "scrollwalk.config.mod_enabled": "Mod bekapcsolva",
+  "scrollwalk.config.show_speedometer": "Sebességmérő mutatása",
+  "scrollwalk.config.max_speed": "Legnagyobb sebesség",
+  "scrollwalk.config.min_speed": "Legkisebb sebesség",
+  "scrollwalk.config.scroll_step": "Görgetési lépésköz",
+  "scrollwalk.config.acceleration": "Gyorsulás",
+  "scrollwalk.speedometer": "Sebesség: %sx | %s km/h (%s)",
+  "scrollwalk.speedometer.walking": "Séta",
+  "scrollwalk.speedometer.sneaking": "Lopakodás",
+  "scrollwalk.speedometer.sprinting": "Futás"
 }

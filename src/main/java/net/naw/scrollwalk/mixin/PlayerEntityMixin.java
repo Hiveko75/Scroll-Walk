@@ -4,6 +4,7 @@ import net.naw.scrollwalk.ScrollWalk;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -75,15 +76,17 @@ public class PlayerEntityMixin {
             }
             previousPosition = currentPosition;
 
-            String state = player.isSprinting() ? "Sprinting" : (player.isCrouching() ? "Sneaking" : "Walking");
+            String state = player.isSprinting() ? "sprinting" : (player.isCrouching() ? "sneaking" : "walking");
             int tempColor = 0xFFFFFF;
             if (smoothKmh > 30) tempColor = 0xFF5555;
             else if (smoothKmh > 20) tempColor = 0xFFFF55;
             final int finalColor = tempColor;
             // Display multiplier is currentSpeed * 10 so 0.1 shows as 1.0x, 0.05 shows as 0.5x etc
             double displayMultiplier = ScrollWalk.currentSpeed * 10;
-            String content = String.format("Speed: %.1fx | %.1f km/h (%s)", displayMultiplier, smoothKmh, state);
-            player.sendOverlayMessage(Component.literal(content).withStyle(style -> style.withColor(finalColor)));
+            MutableComponent content = Component.translatable("scrollwalk.speedometer",
+                    String.format("%.1f", displayMultiplier), String.format("%.1f", smoothKmh),
+                    Component.translatable("scrollwalk.speedometer." + state));
+            player.sendOverlayMessage(content.withStyle(style -> style.withColor(finalColor)));
             lastWasVisible = true;
         } else if (lastWasVisible) {
             // Clear the action bar message when speedometer is turned off
