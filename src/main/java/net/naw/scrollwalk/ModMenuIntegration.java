@@ -59,7 +59,8 @@ public class ModMenuIntegration implements ModMenuApi {
             // 5. SCROLL STEP - How much speed changes per scroll notch
             general.addEntry(entryBuilder.startIntSlider(Component.translatable("scrollwalk.config.scroll_step"), (int)(config.scrollStep * 100), 1, 5)
                     .setDefaultValue(2)
-                    .setTextGetter(value -> Component.literal(value + "%"))
+                    // [Hiveko port] what one notch changes, in the same "x" as the limits (was "2%" for 0.2x)
+                    .setTextGetter(value -> Component.literal(String.format("%.1fx", value / 10.0f)))
                     .setSaveConsumer(newValue -> config.scrollStep = newValue / 100f)
                     .build());
 

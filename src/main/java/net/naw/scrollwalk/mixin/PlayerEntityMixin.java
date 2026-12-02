@@ -21,6 +21,8 @@ public class PlayerEntityMixin {
     @Unique private double smoothKmh = 0.0;
     // Tracks whether the speedometer was visible last tick so we can clear it when disabled
     @Unique private boolean lastWasVisible = false;
+    // [Hiveko port] Set once the speed was put back to normal after the mod was turned off
+    @Unique private boolean speedRestored = false;
 
     // Morphling compat — cached via reflection so we don't do Class.forName every tick
     @Unique private static Class<?> morphStateClass = null;
@@ -32,7 +34,7 @@ public class PlayerEntityMixin {
 
         var attribute = player.getAttribute(Attributes.MOVEMENT_SPEED);
         if (attribute == null) return;
-        if (ScrollWalk.config == null || !ScrollWalk.config.modEnabled) return;
+        if (ScrollWalk.config == null) return;
 
         // Check once if Morphling is installed and cache the result
         if (!morphlingChecked) {
@@ -49,6 +51,21 @@ public class PlayerEntityMixin {
                 morphlingActive = (boolean) morphStateClass.getMethod("isMorphed").invoke(null);
             } catch (Exception ignored) {}
         }
+
+        // [Hiveko port] Turned off: the walking speed goes back to normal once, also a slower speed that was
+        // saved with the world. Before, the last scrolled speed stayed until the mod was turned on again.
+        if (!ScrollWalk.config.modEnabled) {
+            if (!speedRestored) {
+                speedRestored = true;
+                ScrollWalk.currentSpeed = ScrollWalk.DEFAULT_SPEED;
+                ScrollWalk.momentumSpeed = ScrollWalk.DEFAULT_SPEED;
+                if (!morphlingActive && Math.abs(attribute.getBaseValue() - ScrollWalk.DEFAULT_SPEED) > 0.00001) {
+                    attribute.setBaseValue(ScrollWalk.DEFAULT_SPEED);
+                }
+            }
+            return;
+        }
+        speedRestored = false;
 
         // Always lerp momentumSpeed toward the target so Morphling can read a smooth value too
         ScrollWalk.momentumSpeed += (ScrollWalk.currentSpeed - ScrollWalk.momentumSpeed) * ScrollWalk.config.acceleration;
