@@ -33,6 +33,12 @@ public class PlayerEntityMixin {
     private void onTick(CallbackInfo ci) {
         PlayerEntity player = (PlayerEntity) (Object) this;
 
+        // [Hiveko port] Turned off: back to normal walking speed (before, the last scrolled speed stayed
+        // until the next mouse scroll)
+        if (ScrollWalk.config != null && !ScrollWalk.config.modEnabled) {
+            ScrollWalk.currentSpeed = ScrollWalk.DEFAULT_SPEED;
+        }
+
         // 1. MOMENTUM LOGIC - Smoothly interpolate current speed towards target speed
         // Using ScrollWalk instead of ScrollSpeed
         momentumSpeed += (ScrollWalk.currentSpeed - momentumSpeed) * 0.1;
