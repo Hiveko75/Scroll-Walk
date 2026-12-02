@@ -1,4 +1,16 @@
 {
   "key.category.scrollwalk.main": "Scroll Walk",
-  "key.scrollwalk.speed": "Walking speed (hold + mouse wheel)"
+  "key.scrollwalk.speed": "Walking speed (hold + mouse wheel)",
+  "scrollwalk.config.title": "Settings",
+  "scrollwalk.config.general": "General",
+  "scrollwalk.config.mod_enabled": "Mod Enabled",
+  "scrollwalk.config.show_speedometer": "Show Speedometer",
+  "scrollwalk.config.max_speed": "Max Speed Limit",
+  "scrollwalk.config.min_speed": "Min Speed Limit",
+  "scrollwalk.config.scroll_step": "Scroll Step",
+  "scrollwalk.speedometer.enabled": "Speedometer Enabled",
+  "scrollwalk.speedometer": "Speed: %sx | %s km/h (%s)",
+  "scrollwalk.speedometer.walking": "Walking",
+  "scrollwalk.speedometer.sneaking": "Sneaking",
+  "scrollwalk.speedometer.sprinting": "Sprinting"
 }

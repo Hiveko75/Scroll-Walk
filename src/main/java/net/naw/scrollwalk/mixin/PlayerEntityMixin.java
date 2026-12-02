@@ -3,6 +3,7 @@ package net.naw.scrollwalk.mixin;
 import net.naw.scrollwalk.ScrollWalk;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.Vec3d;
 import org.spongepowered.asm.mixin.Mixin;
@@ -58,7 +59,7 @@ public class PlayerEntityMixin {
             previousPosition = currentPosition;
 
             // Determine current movement state for display
-            String state = player.isSprinting() ? "Sprinting" : (player.isSneaking() ? "Sneaking" : "Walking");
+            String state = player.isSprinting() ? "sprinting" : (player.isSneaking() ? "sneaking" : "walking");
 
             // Change color based on speed severity
             int tempColor = 0xFFFFFF; // White
@@ -70,10 +71,12 @@ public class PlayerEntityMixin {
             // Target speed display multiplier
             double displayMultiplier = ScrollWalk.currentSpeed * 10;
 
-            String content = String.format("Speed: %.1fx | %.1f km/h (%s)", displayMultiplier, smoothKmh, state);
+            MutableText content = Text.translatable("scrollwalk.speedometer",
+                    String.format("%.1f", displayMultiplier), String.format("%.1f", smoothKmh),
+                    Text.translatable("scrollwalk.speedometer." + state));
 
             // Send message to action bar (true = hotbar message)
-            player.sendMessage(Text.literal(content).styled(style -> style.withColor(finalColor)), true);
+            player.sendMessage(content.styled(style -> style.withColor(finalColor)), true);
             lastWasVisible = true;
         } else if (lastWasVisible) {
             // Clear message when speedometer is disabled
